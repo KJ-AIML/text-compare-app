@@ -1,0 +1,256 @@
+.text-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.text-pane:last-child {
+  border-right: none;
+}
+
+.text-pane.active {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  gap: 10px;
+}
+
+.pane-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.pane-title:hover {
+  background: var(--bg-tertiary);
+}
+
+.pane-title-edit {
+  flex: 1;
+}
+
+.pane-title-input {
+  width: 100%;
+  padding: 4px 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.pane-title-input:focus {
+  box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.3);
+}
+
+.pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pane-stats {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.pane-action-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.pane-action-btn:hover {
+  background: var(--bg-hover);
+  transform: scale(1.05);
+}
+
+.pane-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Edit Mode */
+.edit-mode {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.line-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 12px 8px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-family: 'Consolas', 'Monaco', monospace;
+  line-height: 1.6;
+  user-select: none;
+  min-width: 40px;
+  border-right: 1px solid var(--border-color);
+}
+
+.line-number {
+    padding: 0 4px;
+}
+
+.text-editor {
+  flex: 1;
+  padding: 12px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.text-editor::placeholder {
+  color: var(--text-secondary);
+}
+
+/* View Mode */
+.view-mode {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.view-actions {
+  display: flex;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  gap: 8px;
+}
+
+.highlight-btn {
+  padding: 6px 12px;
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.highlight-btn:hover {
+  background: var(--accent-hover);
+}
+
+.text-display {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.empty-text {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.highlight-mark {
+  padding: 2px 0;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.highlight-mark:hover {
+  filter: brightness(1.1);
+}
+
+.highlight-mark::after {
+  content: '×';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--error);
+  color: white;
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.highlight-mark:hover::after {
+  opacity: 1;
+}
+
+/* Highlights at bottom */
+.pane-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  gap: 8px;
+}
+
+.highlights-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.highlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  max-width: 150px;
+}
+
+.highlight-tag:hover {
+  filter: brightness(0.9);
+}
+
+.remove-icon {
+  font-size: 1rem;
+  font-weight: bold;
+}
